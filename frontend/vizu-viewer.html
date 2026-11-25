@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VIZU — Architectural Visualisation</title>
+<link rel="stylesheet" href="../engine/styles.css">
+<style>
+  /* VIZU viewer skin: scoped so the original viewer.html is untouched.
+     Same drawing-sheet materials as the workspace: limestone, teak, laterite. */
+  body {
+    --bg:#ecebe4; --panel:rgba(255,253,247,.97); --text:#1d2927; --muted:#7b8984;
+    --line:#d4d0c5; --btn:#fffdf7; --btnOn:#6d4c2f; --accent:#6d4c2f; --solid:#fffdf7;
+    --sheet:#fffdf7; --teak:#6d4c2f; --teak-dark:#52381f; --laterite:#a1553b;
+    --patina:#0d6a58; --patina-soft:#e6f0e9;
+    --font-display:"Iowan Old Style","Palatino Linotype","Book Antiqua",Georgia,serif;
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  }
+  .panel { width:330px; padding:17px 18px; border:1px solid var(--line);
+           border-top:3px solid var(--laterite); border-radius:4px; scrollbar-width:thin;
+           box-shadow:0 12px 32px rgba(29,41,39,.13); }
+  .panel .head { align-items:center; gap:8px; }
+  .panel h1 { font-family:var(--font-display); font-size:17px; font-weight:400; letter-spacing:-.01em; }
+  .panel .sub { font-size:11px; line-height:1.45; display:-webkit-box; -webkit-line-clamp:2;
+                -webkit-box-orient:vertical; overflow:hidden; }
+  .headBtns { gap:4px; flex-shrink:0; }
+  .panel .btn { border-radius:3px; padding:6px 9px; min-height:28px; font-size:11px; font-weight:600; }
+  .panel .btn[aria-pressed="true"] { background:var(--teak); border-color:var(--teak); color:var(--sheet); }
+  #vWalk, #vPlan { background:var(--teak); border-color:var(--teak); color:var(--sheet); }
+  #vWalk:hover, #vPlan:hover { background:var(--teak-dark); border-color:var(--teak-dark); }
+  .panel h2 { font-family:var(--font-display); font-style:italic; font-size:13px;
+              letter-spacing:0; text-transform:none; color:var(--laterite);
+              margin:16px 0 8px; padding-top:10px; border-top:1px solid var(--line); }
+  .panel .head + h2 { margin-top:12px; padding-top:0; border-top:0; }
+  .viewGroup { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:5px; }
+  .viewGroup + .viewGroup { margin-top:5px; padding-top:8px; border-top:1px dashed var(--line); }
+  .viewBtn { width:100%; padding:6px 4px; font-size:11px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .settings { margin:0; padding:0; border-top:0; display:grid;
+              grid-template-columns:1fr 1fr; gap:10px 12px; align-items:end; }
+  .settings label { font-size:11px; color:var(--muted); display:flex; flex-direction:column; gap:4px; }
+  .settings label.wide { grid-column:1/-1; }
+  .settings label:has(input[type=checkbox]) { flex-direction:row; align-items:center; }
+  .settings select, .settings input[type=range] { font-size:12px; width:100%; }
+  .settings select { min-width:0; border-radius:3px; background:var(--sheet); }
+  .panel input[type=range] { accent-color:var(--teak); }
+  .chk { font-size:12px; margin:6px 0; }
+  .info { background:var(--patina-soft); border-left:3px solid var(--patina); border-radius:3px; }
+  #stats { position:fixed; right:16px; bottom:16px; font:11px/1.55 ui-monospace,monospace;
+           color:#eef3f1; background:rgba(29,41,39,.86); border:1px solid rgba(255,255,255,.14);
+           border-top:2px solid var(--laterite); border-radius:4px; padding:8px 11px;
+           pointer-events:none; white-space:pre; z-index:5; }
+  body.embedded #stats { display:none; }
+  /* Engine chrome, retinted to the same drawing-sheet materials. */
+  .lbl { background:rgba(255,253,247,.94); color:var(--text); border-radius:var(--radius);
+         box-shadow:0 2px 8px rgba(29,41,39,.16); }
+  .lbl.piece { background:#f6e8c8; color:var(--teak-dark); }
+  #roomChip { border-radius:var(--radius); box-shadow:0 6px 18px rgba(29,41,39,.14); }
+  #roomChip .btn, #helpDialog .btn { border-radius:3px; font-size:11px; font-weight:600; }
+  #walkHelp { border-radius:var(--radius); }
+  #helpDialog { border-radius:var(--radius); border-top:3px solid var(--laterite);
+                box-shadow:0 16px 40px rgba(29,41,39,.18); }
+  #helpDialog::backdrop { background:rgba(29,41,39,.5); }
+  .flag[aria-pressed="true"] { border-color:var(--teak); }
+  .flag svg { border-radius:1px; box-shadow:0 0 0 1px rgba(29,41,39,.18); }
+  @media(max-width:640px){
+    .panel { width:calc(100% - 32px); }
+    .settings { grid-template-columns:1fr; }
+  }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.186.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.186.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<div id="app"></div>
+<div class="panel" id="panel">
+  <div class="head">
+    <div><h1 id="title">VIZU</h1><p class="sub" id="subtitle"></p></div>
+    <div class="headBtns">
+      <div id="langs" role="group" aria-label="Language"><button class="flag" data-lang="en" aria-pressed="true">EN</button><button class="flag" data-lang="es">ES</button></div>
+      <button class="btn" id="help" aria-label="?">?</button>
+      <button class="btn" id="collapse" data-i18n="hide">Hide</button>
+    </div>
+  </div>
+  <h2>View</h2>
+  <div class="viewGroup">
+    <button class="btn viewBtn" id="vFull">Perspective</button>
+    <button class="btn viewBtn" id="vFront">Front</button>
+    <button class="btn viewBtn" id="vSide">Side</button>
+    <button class="btn viewBtn" id="vTop">Top</button>
+    <button class="btn viewBtn" id="vIso">Isometric</button>
+  </div>
+  <div class="viewGroup">
+    <button class="btn viewBtn" id="vOrbitExt">Exterior orbit</button>
+    <button class="btn viewBtn" id="vOrbitInt">Interior orbit</button>
+    <button class="btn viewBtn" id="vWalk">Walk</button>
+    <button class="btn viewBtn" id="vMeasure" aria-pressed="false">Measure</button>
+    <button class="btn viewBtn" id="vPlan">Plan</button>
+  </div>
+  <h2>Render</h2>
+  <div class="settings">
+    <label>Quality <select id="qPreset">
+      <option value="auto">Auto</option>
+      <option value="performance">Performance</option>
+      <option value="balanced" selected>Balanced</option>
+      <option value="high">High</option>
+      <option value="ultra">Ultra</option>
+    </select></label>
+    <label>Lighting <select id="lightMode">
+      <option value="day" selected>Daylight</option>
+      <option value="warm">Warm interior</option>
+      <option value="night">Evening</option>
+    </select></label>
+    <label class="wide">Walk speed <input id="walkSpeed" type="range" min="0.6" max="3" step="0.1" value="1.4"></label>
+    <label class="wide"><input id="dofStill" type="checkbox"> Depth of field (still renders)</label>
+  </div>
+  <p class="help" id="hint"></p>
+  <p class="help" id="measureHelp" hidden></p>
+  <h2><span>Wall height</span> <span id="cutValue"></span></h2>
+  <input type="range" id="cut" min="0.2" max="3" step="0.05" value="3" autocomplete="off">
+  <h2>Show</h2>
+  <label class="chk"><input type="checkbox" id="optFurniture" checked autocomplete="off"> <span>Furniture</span></label>
+  <label class="chk"><input type="checkbox" id="optNames" checked autocomplete="off"> <span>Room names</span></label>
+  <div class="info" id="info" hidden><b id="infoTitle"></b><p id="infoText"></p></div>
+  <p class="credits" id="credits"></p>
+</div>
+<dialog id="helpDialog" aria-labelledby="helpTitle"><div class="dlgHead"><h2 id="helpTitle">Controls</h2><button class="btn" id="helpClose">Close</button></div><div class="dlgBody">Drag to orbit, right-drag to pan, wheel to zoom. Walk: W/A/S/D or arrows, Shift to strafe/look, Esc to leave. Click doors and furniture to interact. Depth of field is intended for still views, not the walkthrough.</div></dialog>
+<div id="roomChip" hidden><b id="roomChipName"></b><span class="muted">Click a room to isolate it</span><button class="btn" id="roomChipExit">Exit</button></div>
+<div id="hand" hidden>✋</div><div id="walkHelp" hidden></div>
+<div id="plan" hidden><div class="planBar"><b>Plan</b><button class="btn" id="planFit">Fit</button><button class="btn" id="planPrint">Print</button><button class="btn" id="planClose">Close</button></div><svg id="planSvg" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet"></svg></div>
+<div id="stats">initialising…</div>
+<script type="module">
+  import * as THREE from 'three';
+  import { start } from '../engine/engine.js';
+  import { enhanceLighting } from '../engine/lighting.js';
+  import { setupPostProcessing, render as renderPost, teardown as teardownPost, enableDepthOfField } from '../engine/postprocess.js';
+  import { getQualityPreset, resolveQualityKey, applyPresetToRenderer, detectQuality } from './lib/rendering/qualityPresets.js';
+  import { probeWebGPU, rendererInfo } from '../engine/webgpu-support.js';
+  import { placeAssetInstances } from '../engine/asset-placer.js';
+
+  const params = new URLSearchParams(location.search);
+  const id = params.get('house') || 'karnataka-standard';
+  if (!/^[a-z0-9-]+$/.test(id)) throw new Error('Invalid house name');
+  let house;
+  try {
+    ({ default: house } = await import(`../houses/${id}/house.js`));
+  } catch (err) {
+    document.getElementById('stats').textContent =
+      `3D model not found for "${id}".\nGenerate it from the dashboard, then reload.`;
+    throw err;
+  }
+
+  // The existing engine builds walls, openings, rooms, furniture, controls and walk.
+  start(house);
+  const H = window.__house;
+  const { scene, camera, controls, renderer } = H;
+
+  // Bounds from the house data, not from the 400 m ground plane.
+  const bb = new THREE.Box3();
+  for (const r of house.rooms || []) for (const [x, y] of r.polygon || []) bb.expandByPoint(new THREE.Vector3(x, 0, y));
+  for (const w of house.walls || []) {
+    const r = Array.isArray(w) ? w : w.rect;
+    if (r) { bb.expandByPoint(new THREE.Vector3(r[0], 0, r[1])); bb.expandByPoint(new THREE.Vector3(r[2], 0, r[3])); }
+  }
+  const center = bb.isEmpty() ? new THREE.Vector3() : bb.getCenter(new THREE.Vector3());
+  const size = bb.isEmpty() ? new THREE.Vector3(8, 3, 8) : bb.getSize(new THREE.Vector3());
+  center.y = ((house.ceilingHeight || 2.6) * 0.42);
+  const boundsRadius = Math.max(size.x, size.z, 4) * 0.62;
+  const fitDistance = (width, depth) => {
+    const tan = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
+    return Math.max(depth / 2 / tan, width / 2 / (tan * camera.aspect)) * 1.12;
+  };
+  const dist = fitDistance(Math.max(size.x, 4), Math.max(size.z, 4));
+
+  // ---- Quality + lighting + optional post-processing ----
+  const qSelect = document.getElementById('qPreset');
+  const requestedQuality = params.get('quality') || qSelect.value;
+  let quality = requestedQuality === 'auto' ? detectQuality() : resolveQualityKey(requestedQuality);
+  qSelect.value = requestedQuality === 'auto' ? 'auto' : ({ low: 'performance', medium: 'balanced', high: 'high', ultra: 'ultra' })[quality];
+  let lighting = null;
+  let postActive = false;
+
+  function applyQuality(key) {
+    quality = key === 'auto' ? detectQuality() : resolveQualityKey(key);
+    qSelect.value = key === 'auto' ? 'auto' : ({ low: 'performance', medium: 'balanced', high: 'high', ultra: 'ultra' })[quality];
+    const preset = getQualityPreset(quality);
+    applyPresetToRenderer(renderer, quality);
+    lighting?.setQuality(quality);
+    teardownPost(); postActive = false;
+    H.setRenderOverride(null);
+    if (preset.postProcessing) {
+      setupPostProcessing({ renderer, scene, camera, preset }).then(ok => {
+        postActive = ok;
+        if (ok) H.setRenderOverride(dt => { if (!renderPost(dt)) H.renderDirect(); });
+        else H.setRenderOverride(null);
+      });
+    }
+  }
+  qSelect.addEventListener('change', e => applyQuality(e.target.value));
+  applyQuality(requestedQuality);
+
+  lighting = await enhanceLighting({
+    scene, renderer, house, boundsCenter: center, boundsRadius,
+    quality, mode: 'day', interiorLights: true,
+  });
+  // Lazy GLB asset placement: real instanced geometry, with procedural fallback.
+  const assetStats = await placeAssetInstances(scene, house.assetInstances);
+  document.getElementById('lightMode').addEventListener('change', e => lighting?.setMode(e.target.value));
+  document.getElementById('walkSpeed').addEventListener('input', e => H.walk?.setSpeed(e.target.value));
+  document.getElementById('dofStill').addEventListener('change', e => {
+    if (e.target.checked) enableDepthOfField({ focus: dist * 0.7, aperture: 0.00008, maxblur: 0.004 });
+    else teardownPost().then(() => applyQuality(quality));
+  });
+
+  // ---- Camera presets: the engine owns the transitions, the house stays mounted ----
+  const P = H.cameraPresets;
+  const still = fn => () => { P.resetOrbit(); fn(); };
+  const presets = {
+    vFull: () => { H.exitSingle(); P.resetOrbit(); P.full(); },
+    vFront: still(P.front), vSide: still(P.side), vTop: still(P.top), vIso: still(P.isometric),
+    vOrbitExt: P.exteriorOrbit, vOrbitInt: P.interiorOrbit,
+  };
+  for (const [btnId, fn] of Object.entries(presets)) {
+    const b = document.getElementById(btnId);
+    if (b) b.onclick = () => fn();
+  }
+  // vWalk / vMeasure / vPlan are wired by engine.start(); stop orbiting when walking.
+  document.getElementById('vWalk').addEventListener('click', () => { controls.autoRotate = false; });
+
+  // ---- Debug HUD (also used by the validation screenshots) ----
+  const gpu = await probeWebGPU();
+  const info = rendererInfo(renderer);
+  const statsEl = document.getElementById('stats');
+  let frames = 0, last = performance.now(), fps = 0;
+  function hud() {
+    frames++;
+    const now = performance.now();
+    if (now - last >= 500) {
+      fps = Math.round(frames * 1000 / (now - last)); frames = 0; last = now;
+      statsEl.textContent = `${fps} fps · ${renderer.info.render.calls} calls · ${(renderer.info.render.triangles / 1000).toFixed(0)}k tris\n` +
+        `${quality}${postActive ? ' + post' : ''} · WebGL2 · WebGPU ${gpu.tier}\n` +
+        `shadow ${getQualityPreset(quality).shadowMapSize}px · GLB ${assetStats.placed} · ${info.threeRevision}`;
+    }
+    requestAnimationFrame(hud);
+  }
+  hud();
+
+  window.__vizu = {
+    scene, camera, controls, renderer, house, H,
+    get quality() { return quality; },
+    get postProcessing() { return postActive; },
+    get lighting() { return lighting; },
+    setQuality: applyQuality,
+    setLightingMode: m => lighting?.setMode(m),
+    assetStats,
+    presets,
+  };
+</script>
+</body>
+</html>

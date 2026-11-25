@@ -1,0 +1,312 @@
+{
+  "teak-wood": {
+    "tile": 1.942,
+    "source": "polyhaven:wooden_floor_02",
+    "note": "warm teak-like hardwood planks",
+    "maps": {
+      "basecolor": {
+        "1024": "basecolor.jpg",
+        "512": "512/basecolor.jpg"
+      },
+      "normal": {
+        "1024": "normal.jpg",
+        "512": "512/normal.jpg"
+      },
+      "roughness": {
+        "1024": "roughness.jpg",
+        "512": "512/roughness.jpg"
+      },
+      "ao": {
+        "1024": "ao.jpg",
+        "512": "512/ao.jpg"
+      },
+      "displacement": {
+        "1024": "displacement.jpg",
+        "512": "512/displacement.jpg"
+      },
+      "metalness": {
+        "1024": "metalness.jpg",
+        "512": "512/metalness.jpg"
+      }
+    }
+  },
+  "natural-stone": {
+    "tile": 2.38,
+    "source": "polyhaven:rock_face",
+    "note": "weathered natural stone",
+    "maps": {
+      "basecolor": {
+        "1024": "basecolor.jpg",
+        "512": "512/basecolor.jpg"
+      },
+      "normal": {
+        "1024": "normal.jpg",
+        "512": "512/normal.jpg"
+      },
+      "roughness": {
+        "1024": "roughness.jpg",
+        "512": "512/roughness.jpg"
+      },
+      "ao": {
+        "1024": "ao.jpg",
+        "512": "512/ao.jpg"
+      },
+      "displacement": {
+        "1024": "displacement.jpg",
+        "512": "512/displacement.jpg"
+      },
+      "metalness": {
+        "1024": "metalness.jpg",
+        "512": "512/metalness.jpg"
+      }
+    }
+  },
+  "laterite-masonry": {
+    "tile": 2.0,
+    "source": "polyhaven:red_laterite_soil_stones",
+    "note": "Karnataka laterite rubble masonry",
+    "maps": {
+      "basecolor": {
+        "1024": "basecolor.jpg",
+        "512": "512/basecolor.jpg"
+      },
+      "normal": {
+        "1024": "normal.jpg",
+        "512": "512/normal.jpg"
+      },
+      "roughness": {
+        "1024": "roughness.jpg",
+        "512": "512/roughness.jpg"
+      },
+      "ao": {
+        "1024": "ao.jpg",
+        "512": "512/ao.jpg"
+      },
+      "displacement": {
+        "1024": "displacement.jpg",
+        "512": "512/displacement.jpg"
+      },
+      "metalness": {
+        "1024": "metalness.jpg",
+        "512": "512/metalness.jpg"
+      }
+    }
+  },
+  "clay-brick": {
+    "tile": 1.4,
+    "source": "polyhaven:red_brick",
+    "note": "red brick / baked clay masonry",
+    "maps": {
+      "basecolor": {
+        "1024": "basecolor.jpg",
+        "512": "512/basecolor.jpg"
+      },
+      "normal": {
+        "1024": "normal.jpg",
+        "512": "512/normal.jpg"
+      },
+      "roughness": {
+        "1024": "roughness.jpg",
+        "512": "512/roughness.jpg"
+      },
+      "ao": {
+        "1024": "ao.jpg",
+        "512": "512/ao.jpg"
+      },
+      "displacement": {
+        "1024": "displacement.jpg",
+        "512": "512/displacement.jpg"
+      },
+      "metalness": {
+        "1024": "metalness.jpg",
+        "512": "512/metalness.jpg"
+      }
+    }
+  },
+  "mangalore-tiles": {
+    "tile": 2.5,
+    "source": "polyhaven:clay_roof_tiles_02",
+    "note": "overlapping clay roof tiles",
+    "maps": {
+      "basecolor": {
+        "1024": "basecolor.jpg",
+        "512": "512/basecolor.jpg"
+      },
+      "normal": {
+        "1024": "normal.jpg",
+        "512": "512/normal.jpg"
+      },
+      "roughness": {
+        "1024": "roughness.jpg",
+        "512": "512/roughness.jpg"
+      },
+      "ao": {
+        "1024": "ao.jpg",
+        "512": "512/ao.jpg"
+      },
+      "displacement": {
+        "1024": "displacement.jpg",
+        "512": "512/displacement.jpg"
+      },
+      "metalness": {
+        "1024": "metalness.jpg",
+        "512": "512/metalness.jpg"
+      }
+    }
+  },
+  "polished-granite": {
+    "tile": 0.75,
+    "source": "polyhaven:grey_cartago_01",
+    "note": "polished grey granite",
+    "maps": {
+      "basecolor": {
+        "1024": "basecolor.jpg",
+        "512": "512/basecolor.jpg"
+      },
+      "normal": {
+        "1024": "normal.jpg",
+        "512": "512/normal.jpg"
+      },
+      "roughness": {
+        "1024": "roughness.jpg",
+        "512": "512/roughness.jpg"
+      },
+      "ao": {
+        "1024": "ao.jpg",
+        "512": "512/ao.jpg"
+      },
+      "displacement": {
+        "1024": "displacement.jpg",
+        "512": "512/displacement.jpg"
+      },
+      "metalness": {
+        "1024": "metalness.jpg",
+        "512": "512/metalness.jpg"
+      }
+    }
+  },
+  "traditional-flooring": {
+    "tile": 2.0,
+    "source": "polyhaven:terrazzo_tiles",
+    "note": "traditional polished terrazzo",
+    "maps": {
+      "basecolor": {
+        "1024": "basecolor.jpg",
+        "512": "512/basecolor.jpg"
+      },
+      "normal": {
+        "1024": "normal.jpg",
+        "512": "512/normal.jpg"
+      },
+      "roughness": {
+        "1024": "roughness.jpg",
+        "512": "512/roughness.jpg"
+      },
+      "ao": {
+        "1024": "ao.jpg",
+        "512": "512/ao.jpg"
+      },
+      "displacement": {
+        "1024": "displacement.jpg",
+        "512": "512/displacement.jpg"
+      },
+      "metalness": {
+        "1024": "metalness.jpg",
+        "512": "512/metalness.jpg"
+      }
+    }
+  },
+  "lime-plaster": {
+    "tile": 1.0,
+    "source": "polyhaven:white_plaster_02",
+    "note": "white lime plaster",
+    "maps": {
+      "basecolor": {
+        "1024": "basecolor.jpg",
+        "512": "512/basecolor.jpg"
+      },
+      "normal": {
+        "1024": "normal.jpg",
+        "512": "512/normal.jpg"
+      },
+      "roughness": {
+        "1024": "roughness.jpg",
+        "512": "512/roughness.jpg"
+      },
+      "ao": {
+        "1024": "ao.jpg",
+        "512": "512/ao.jpg"
+      },
+      "displacement": {
+        "1024": "displacement.jpg",
+        "512": "512/displacement.jpg"
+      },
+      "metalness": {
+        "1024": "metalness.jpg",
+        "512": "512/metalness.jpg"
+      }
+    }
+  },
+  "concrete": {
+    "tile": 2.08,
+    "source": "polyhaven:concrete_floor",
+    "note": "worn concrete",
+    "maps": {
+      "basecolor": {
+        "1024": "basecolor.jpg",
+        "512": "512/basecolor.jpg"
+      },
+      "normal": {
+        "1024": "normal.jpg",
+        "512": "512/normal.jpg"
+      },
+      "roughness": {
+        "1024": "roughness.jpg",
+        "512": "512/roughness.jpg"
+      },
+      "ao": {
+        "1024": "ao.jpg",
+        "512": "512/ao.jpg"
+      },
+      "displacement": {
+        "1024": "displacement.jpg",
+        "512": "512/displacement.jpg"
+      },
+      "metalness": {
+        "1024": "metalness.jpg",
+        "512": "512/metalness.jpg"
+      }
+    }
+  },
+  "steel": {
+    "tile": 1.0,
+    "source": "polyhaven:metal_plate",
+    "note": "brushed steel / metal hardware",
+    "maps": {
+      "basecolor": {
+        "1024": "basecolor.jpg",
+        "512": "512/basecolor.jpg"
+      },
+      "normal": {
+        "1024": "normal.jpg",
+        "512": "512/normal.jpg"
+      },
+      "roughness": {
+        "1024": "roughness.jpg",
+        "512": "512/roughness.jpg"
+      },
+      "ao": {
+        "1024": "ao.jpg",
+        "512": "512/ao.jpg"
+      },
+      "displacement": {
+        "1024": "displacement.jpg",
+        "512": "512/displacement.jpg"
+      },
+      "metalness": {
+        "1024": "metalness.jpg",
+        "512": "512/metalness.jpg"
+      }
+    }
+  }
+}

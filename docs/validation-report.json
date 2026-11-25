@@ -1,0 +1,145 @@
+{
+  "generatedAt": "2026-11-25T07:24:31.155Z",
+  "base": "http://127.0.0.1:8123",
+  "checks": [
+    {
+      "name": "standard house renders real geometry",
+      "ok": true,
+      "detail": {
+        "meshes": 704,
+        "pbr": 373,
+        "maps": 289,
+        "normalMapped": 266,
+        "instanced": 2230,
+        "roof": 2204,
+        "furniture": 21,
+        "lights": 14,
+        "env": true,
+        "calls": 1233
+      }
+    },
+    {
+      "name": "GLB assets loaded as real instanced meshes",
+      "ok": true,
+      "detail": {
+        "placed": 10,
+        "failed": 0,
+        "groups": 3,
+        "assetInstances": 16
+      }
+    },
+    {
+      "name": "lighting presets change sun and interior lights",
+      "ok": true,
+      "detail": {
+        "daySun": 2.6,
+        "nightSun": 0.25,
+        "interiorLights": 5
+      }
+    },
+    {
+      "name": "quality presets update renderer and shadow maps",
+      "ok": true,
+      "detail": {
+        "low": 1024,
+        "ultra": 4096,
+        "balanced": 2048,
+        "postAtUltra": true
+      }
+    },
+    {
+      "name": "camera presets move the camera without unmounting the house",
+      "ok": true,
+      "detail": {
+        "moves": {
+          "vFull": 7.26,
+          "vFront": 0.76,
+          "vSide": 19.08,
+          "vTop": 26.78,
+          "vIso": 21.01,
+          "vOrbitExt": 0,
+          "vOrbitInt": 20.4
+        },
+        "frames": {
+          "vFull": 2,
+          "vFront": 2,
+          "vSide": 2,
+          "vTop": 2,
+          "vIso": 2,
+          "vOrbitExt": 2,
+          "vOrbitInt": 2
+        },
+        "sceneChildren": [
+          57,
+          57
+        ],
+        "orbit": false
+      }
+    },
+    {
+      "name": "walkthrough moves and collides with walls",
+      "ok": true,
+      "detail": {
+        "entered": true,
+        "walkFrames": 5,
+        "collideFrames": 6,
+        "moved": 0.24,
+        "wallZ": 0.66,
+        "eyeY": 1.6,
+        "activeAfterExit": false
+      }
+    },
+    {
+      "name": "renderer capability and frame rate are reported",
+      "ok": true,
+      "detail": {
+        "webgl2": true,
+        "glVersion": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "fps": 1,
+        "memoryMB": 24.2,
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/146.0.0.0 Safari/537.36",
+        "secure": true
+      }
+    },
+    {
+      "name": "enhanced viewer has no console errors or warnings",
+      "ok": true,
+      "detail": {
+        "messages": 0
+      }
+    },
+    {
+      "name": "original viewer.html still works",
+      "ok": true,
+      "detail": {
+        "missing": [],
+        "meshes": 745,
+        "house": "Apartment 4A",
+        "lights": 5
+      }
+    },
+    {
+      "name": "original viewer has no console errors or warnings",
+      "ok": true,
+      "detail": {
+        "messages": 0
+      }
+    },
+    {
+      "name": "existing apartment house works in enhanced viewer",
+      "ok": true,
+      "detail": {
+        "meshes": 745,
+        "quality": "medium",
+        "title": "Apartment 4A"
+      }
+    },
+    {
+      "name": "apartment viewer has no console errors or warnings",
+      "ok": true,
+      "detail": {
+        "messages": 0
+      }
+    }
+  ]
+}

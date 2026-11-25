@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VIZU — Traditional House Visualizer</title>
+<link rel="stylesheet" href="../frontend/css/styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="mark" aria-hidden="true">V</div>
+    <div>
+      <div class="name">VIZU</div>
+      <div class="tag">Traditional house visualizer</div>
+    </div>
+  </div>
+  <nav class="nav" aria-label="On this page">
+    <a href="#create" class="nav-link active">Build</a>
+    <a href="#projects" class="nav-link">Projects</a>
+  </nav>
+  <div class="status" id="apiStatus"><span class="dot"></span>Backend: connecting&hellip;</div>
+</header>
+
+<main class="shell">
+  <section class="panel" id="create" aria-labelledby="pageTitle">
+    <div class="page-head">
+      <div class="eyebrow">Drawing studio</div>
+      <h1 id="pageTitle">Describe it. Upload it. Walk through it.</h1>
+      <p class="sub">Set the site, choose an input, and issue a build. Every project stays open beside you.</p>
+    </div>
+
+    <div class="tabs" role="tablist" aria-label="Input type">
+      <button class="tab active" data-tab="text" role="tab" aria-selected="true">Text description</button>
+      <button class="tab" data-tab="plan" role="tab" aria-selected="false">Floor-plan upload</button>
+    </div>
+
+    <div class="tabpanel" id="tab-text" role="tabpanel">
+      <label class="field" for="txtDescription">
+        <span>Describe your house</span>
+        <textarea id="txtDescription" rows="6" placeholder="e.g. A coastal Karnataka house on a 40 x 60 ft plot with a living room, kitchen, two bedrooms, a courtyard, wooden pillars, a verandah and a Mangalore tiled roof."></textarea>
+        <span class="hint">Room count, dimensions and features give the most accurate model.</span>
+      </label>
+    </div>
+
+    <div class="tabpanel hidden" id="tab-plan" role="tabpanel">
+      <div class="field">
+        <label for="filePlan">Upload floor plan (PNG, JPG, PDF)</label>
+        <div class="dropzone" id="dropzone">
+          <p class="dz-text">Drop a floor plan here, or click to browse</p>
+          <input type="file" id="filePlan" accept=".pdf,.png,.jpg,.jpeg" hidden>
+          <p class="dz-hint">PNG, JPG, PDF &bull; max 25 MB</p>
+        </div>
+        <p class="hint">Unreadable dimensions are flagged for review rather than guessed silently.</p>
+      </div>
+    </div>
+
+    <div class="sheet">
+      <figure class="site" aria-label="Live plot diagram">
+        <figcaption>Site <span>live</span></figcaption>
+        <svg id="plotDiagram" viewBox="0 0 240 190" role="img" aria-label="Plot dimensions diagram">
+          <defs>
+            <pattern id="siteHatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+              <line x1="0" y1="0" x2="0" y2="7" stroke="#c9bda9" stroke-width="1"></line>
+            </pattern>
+          </defs>
+          <rect id="plotRect" x="44" y="30" width="150" height="112" fill="url(#siteHatch)" stroke="#a1553b" stroke-width="1.5" stroke-dasharray="5 4"></rect>
+          <g class="dim">
+            <line id="wLine" x1="44" y1="16" x2="194" y2="16"></line>
+            <line id="wTickA" x1="44" y1="10" x2="44" y2="22"></line>
+            <line id="wTickB" x1="194" y1="10" x2="194" y2="22"></line>
+            <text id="wLabel" x="119" y="11" text-anchor="middle">—</text>
+          </g>
+          <g class="dim">
+            <line id="dLine" x1="210" y1="30" x2="210" y2="142"></line>
+            <line id="dTickA" x1="204" y1="30" x2="216" y2="30"></line>
+            <line id="dTickB" x1="204" y1="142" x2="216" y2="142"></line>
+            <text id="dLabel" x="226" y="86" text-anchor="middle" transform="rotate(90 226 86)">—</text>
+          </g>
+          <circle class="north" cx="26" cy="24" r="11"></circle>
+          <text class="north-text" x="26" y="28" text-anchor="middle">N</text>
+        </svg>
+        <p class="site-note" id="plotCaption">Enter plot dimensions to scale the drawing.</p>
+      </figure>
+
+      <div class="form-grid">
+        <div class="field">
+          <label for="plotWidth">Plot width</label>
+          <input type="number" id="plotWidth" placeholder="40" step="any" inputmode="decimal">
+        </div>
+        <div class="field">
+          <label for="plotDepth">Plot depth</label>
+          <input type="number" id="plotDepth" placeholder="60" step="any" inputmode="decimal">
+        </div>
+        <div class="field">
+          <label for="plotUnits">Units</label>
+          <select id="plotUnits"><option value="ft">Feet</option><option value="m">Metres</option></select>
+        </div>
+        <div class="field">
+          <label for="archStyle">Architectural style</label>
+          <select id="archStyle">
+            <option value="coastal_karnataka">Coastal Karnataka</option>
+            <option value="malnad">Malnad</option>
+            <option value="north_karnataka">North Karnataka</option>
+            <option value="contemporary_karnataka">Contemporary Karnataka</option>
+            <option value="generic">Generic</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="btn btn-primary" id="btnGenerate">Generate 3D house</button>
+      <span class="action-note">Builds real geometry, not a still image.</span>
+      <button class="btn" id="btnCancel" hidden>Cancel</button>
+    </div>
+    <div id="progress" class="progress hidden"><div class="bar"></div></div>
+    <div id="result" class="result hidden" role="status" aria-live="polite"></div>
+  </section>
+
+  <aside class="sidebar" id="projects" aria-label="Projects">
+    <h2>Projects <span class="count" id="projectCount"></span></h2>
+    <div class="toolbar">
+      <button class="btn" id="btnRefresh">Refresh list</button>
+    </div>
+    <div class="list" id="projectList">
+      <div class="empty">No projects yet. Create your first house.</div>
+    </div>
+  </aside>
+</main>
+
+<dialog class="modal" id="confirmDialog">
+  <div class="modal-body">
+    <h3 id="confirmTitle"></h3>
+    <p id="confirmMsg"></p>
+    <div class="modal-actions">
+      <button class="btn" id="confirmCancel">Cancel</button>
+      <button class="btn btn-primary" id="confirmOk">OK</button>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="modal" id="modifyDialog">
+  <div class="modal-body">
+    <h3 id="modifyTitle">Modify house</h3>
+    <p id="modifySub">Describe the change, for example “add a bedroom” or “enlarge the courtyard”.</p>
+    <textarea id="modifyInstruction" rows="3" placeholder="Enter your modification…"></textarea>
+    <div class="modal-actions">
+      <button class="btn" id="modifyCancel">Cancel</button>
+      <button class="btn btn-primary" id="modifyOk">Apply</button>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="modal modal-wide" id="reviewDialog">
+  <div class="modal-body">
+    <h3>Review extracted plan</h3>
+    <p id="reviewMsg">Confirm the labels and scale before opening the model.</p>
+    <ul class="review-reasons" id="reviewReasons"></ul>
+    <div class="review-rooms" id="reviewRooms"></div>
+    <div class="review-grid">
+      <label class="field" for="reviewWidth">
+        <span>Plot width (metres)</span>
+        <input type="number" id="reviewWidth" step="any" min="0.1" inputmode="decimal">
+      </label>
+      <label class="field" for="reviewDepth">
+        <span>Plot depth (metres)</span>
+        <input type="number" id="reviewDepth" step="any" min="0.1" inputmode="decimal">
+      </label>
+    </div>
+    <p class="hint">Changing plot size refits the plan uniformly; proportions are preserved.</p>
+    <div class="modal-actions">
+      <button class="btn" id="reviewSkip">Keep as generated</button>
+      <button class="btn btn-primary" id="reviewSave">Save &amp; regenerate</button>
+    </div>
+  </div>
+</dialog>
+
+<script src="../frontend/js/dashboard.js"></script>
+<script>
+const app = new VizuApp();
+</script>
+</body>
+</html>

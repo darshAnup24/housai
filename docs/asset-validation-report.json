@@ -1,0 +1,54 @@
+{
+  "results": [
+    {
+      "name": "PBR index exists",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "required PBR presets have decodable map files",
+      "ok": true,
+      "detail": "108 files, 10 presets"
+    },
+    {
+      "name": "CC0 HDR environments exist",
+      "ok": true,
+      "detail": "noon_grass_1k.hdr, kloofendal_48d_partly_cloudy_1k.hdr"
+    },
+    {
+      "name": "Karnataka manifest exists",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "manifest covers all required asset categories",
+      "ok": true,
+      "detail": "decorations, doors, flooring, furniture, lighting, pillars, roofs, walls, windows"
+    },
+    {
+      "name": "all manifest GLBs are valid glTF 2.0 binaries",
+      "ok": true,
+      "detail": "14 GLBs, ~2164 triangles"
+    },
+    {
+      "name": "four Karnataka style presets are represented",
+      "ok": true,
+      "detail": "coastal_karnataka, contemporary_karnataka, malnad, north_karnataka"
+    },
+    {
+      "name": "standard test house documents all required spaces",
+      "ok": true,
+      "detail": "all present"
+    },
+    {
+      "name": "standard test house enables auto-furnish",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "standard test house declares architecture",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

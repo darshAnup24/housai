@@ -1,0 +1,152 @@
+{
+  "version": 1,
+  "description": "Reusable Karnataka architecture assets. Real glTF 2.0 geometry, optional at runtime.",
+  "categories": {
+    "roofs": {
+      "mangalore_tile": {
+        "file": "roofs/mangalore_tiles/tile_course.glb",
+        "fallback": "roofStructure",
+        "style": [
+          "coastal_karnataka",
+          "malnad",
+          "north_karnataka",
+          "contemporary_karnataka"
+        ],
+        "instanced": true,
+        "preload": true
+      },
+      "wooden_rafter": {
+        "file": "roofs/wooden_roof_frames/rafter.glb",
+        "fallback": "ceilingBeams",
+        "style": [
+          "coastal_karnataka",
+          "malnad"
+        ],
+        "instanced": true
+      }
+    },
+    "pillars": {
+      "teak_pillar": {
+        "file": "pillars/teak_pillars/simple.glb",
+        "fallback": "pillar",
+        "style": [
+          "coastal_karnataka",
+          "malnad",
+          "contemporary_karnataka"
+        ],
+        "instanced": true,
+        "preload": true
+      },
+      "carved_pillar": {
+        "file": "pillars/carved_pillars/carved.glb",
+        "fallback": "pillar",
+        "style": [
+          "coastal_karnataka",
+          "malnad"
+        ],
+        "instanced": true,
+        "preload": true
+      }
+    },
+    "doors": {
+      "teak_door": {
+        "file": "doors/teak_door.glb",
+        "fallback": "doorFrame",
+        "style": [
+          "coastal_karnataka",
+          "malnad",
+          "north_karnataka",
+          "contemporary_karnataka"
+        ]
+      }
+    },
+    "windows": {
+      "wooden_window": {
+        "file": "windows/wooden_window.glb",
+        "fallback": "windowFrame",
+        "style": [
+          "coastal_karnataka",
+          "malnad",
+          "contemporary_karnataka"
+        ]
+      }
+    },
+    "flooring": {
+      "stone_tile": {
+        "file": "flooring/stone_tile.glb",
+        "fallback": null,
+        "style": [
+          "malnad",
+          "north_karnataka"
+        ],
+        "instanced": true
+      }
+    },
+    "walls": {
+      "laterite_brick": {
+        "file": "walls/laterite_brick.glb",
+        "fallback": null,
+        "style": [
+          "north_karnataka"
+        ],
+        "instanced": true
+      }
+    },
+    "furniture": {
+      "sofa": {
+        "file": "furniture/sofa.glb",
+        "fallback": "vizuSofa",
+        "style": [
+          "contemporary_karnataka"
+        ],
+        "preload": true
+      },
+      "bed": {
+        "file": "furniture/bed.glb",
+        "fallback": "vizuBed",
+        "style": [
+          "contemporary_karnataka"
+        ]
+      },
+      "dining_table": {
+        "file": "furniture/dining_table.glb",
+        "fallback": "diningTable",
+        "style": [
+          "contemporary_karnataka"
+        ]
+      },
+      "cabinet": {
+        "file": "furniture/cabinet.glb",
+        "fallback": "woodenCabinet",
+        "style": [
+          "coastal_karnataka",
+          "malnad"
+        ]
+      }
+    },
+    "lighting": {
+      "brass_lamp": {
+        "file": "lighting/brass_lamp.glb",
+        "fallback": "hangingLamp",
+        "style": [
+          "coastal_karnataka",
+          "malnad",
+          "north_karnataka"
+        ]
+      }
+    },
+    "decorations": {
+      "potted_plant": {
+        "file": "decorations/potted_plant.glb",
+        "fallback": "pottedPlant",
+        "style": [
+          "coastal_karnataka",
+          "malnad",
+          "contemporary_karnataka"
+        ],
+        "instanced": true,
+        "preload": true
+      }
+    }
+  }
+}
