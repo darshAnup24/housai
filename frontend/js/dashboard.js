@@ -277,8 +277,9 @@ class VizuApp {
         el.className = "project";
         const title = (p.spec?.architectural_style || "House").replace(/_/g, " ").replace(/\b\w/g, c => c.toUpperCase());
         const rooms = (p.spec?.rooms || []).length;
+        const showcase = p.spec?.metadata?.showcase === true;
         el.innerHTML = `
-          <div class="proj-name">${escapeHtml(title)} <span class="pill${p.has_model ? "" : " pending"}">${p.has_model ? "3D ready" : "pending"}</span></div>
+          <div class="proj-name">${escapeHtml(title)} ${showcase ? '<span class="pill example">Example</span>' : ""} <span class="pill${p.has_model ? "" : " pending"}">${p.has_model ? "3D ready" : "pending"}</span></div>
           <div class="proj-meta">${escapeHtml(p.id)} &bull; ${rooms} room${rooms === 1 ? "" : "s"}</div>
           <div class="row-actions">
             ${p.has_model ? `<a href="/frontend/vizu-viewer.html?house=${p.id}" target="_blank" class="btn btn-primary btn-small">Open in 3D</a>` : `<button class="btn btn-small" onclick="app.generateModel('${p.id}')">Generate 3D</button>`}

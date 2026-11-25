@@ -95,6 +95,7 @@ button,input,select,textarea{font:inherit}
 .pill{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.02em;
   padding:2px 8px;border-radius:var(--pill);background:var(--patina-soft);color:var(--patina-dark)}
 .pill.pending{background:#efece5;color:var(--ink-3)}
+.pill.example{background:#f3e9d2;color:#7a5a19}
 .empty{color:var(--ink-3);font-size:13px;padding:var(--space-4) 0;text-align:center}
 
 /* ---------- Create form ---------- */
