@@ -1,5 +1,7 @@
 /* VIZU single-page creation + project rail logic */
-const API = "http://127.0.0.1:8001";
+// Port 3005 serves both the UI and the API from one FastAPI process. Static
+// servers on other ports still use the legacy split backend on 8001.
+const API = window.VIZU_API_BASE || (location.port === "3005" ? "" : "http://127.0.0.1:8001");
 
 class VizuApp {
   constructor() {

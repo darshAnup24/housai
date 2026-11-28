@@ -1,0 +1,444 @@
+VIZU / BIGBANGPLANNER - IMPLEMENTATION NOTES
+===========================================
+
+This file explains how the project is implemented, how the pieces fit together,
+and how to run and verify it. It is a plain-text companion to the more detailed
+docs/ARCHITECTURE.md, docs/RENDERING_ARCHITECTURE.md and docs/FORMAT.md.
+
+
+1. WHAT THE PROJECT IS
+----------------------
+
+BigBangPlanner is the original, zero-build, browser-only 3D home viewer: a house
+is a data file (houses/<name>/house.js) in metres, and engine/ turns it into a
+Three.js scene with walls, openings, rooms, furniture, a 2D plan, measurements
+and a first-person walk.
+
+VIZU is an additive layer on top of that engine:
+
+  * a FastAPI backend that turns text or an uploaded floor plan into a validated
+    house specification and writes houses/<id>/spec.json and house.js;
+  * a single-page workspace for creating projects and browsing them;
+  * an enhanced viewer with real PBR materials, HDRI lighting, detailed
+    Karnataka architecture, quality presets and optional GLB assets.
+
+The original viewer.html, the original house format and the original engine API
+are unchanged. ◪ From supermemory, the governing requirement was: preserve the
+existing BigBangPlanner architecture and public API, do not rebuild the engine,
+and never substitute static AI images for real 3D geometry. All rendering gains
+below are real geometry, materials and lighting. There is no package.json and
+no build step: the browser imports ES modules directly from CDN and /engine.
+
+
+2. HOW TO RUN IT
+----------------
+
+The supported single-port setup serves the UI, API, engine and assets from one
+FastAPI process:
+
+    cd /home/madhav/Documents/codehemangstyle/bigbangplanner
+    cp .env.example backend/.env          # then add Groq/Gemini keys
+    python3 -m uvicorn backend.main:app --host 127.0.0.1 --port 3005
+
+    Workspace:  http://127.0.0.1:3005/frontend/index.html
+    Viewer:     http://127.0.0.1:3005/frontend/vizu-viewer.html?house=karnataka-standard
+    Original:   http://127.0.0.1:3005/viewer.html?house=apartment-4a
+    Landing:    http://127.0.0.1:3005/
+    Health:     http://127.0.0.1:3005/health
+
+In the current development environment this server is already running on port
+3005, with Groq and Gemini providers configured from backend/.env. A legacy
+split setup also works: a static server on 8000 plus uvicorn on 8001; the
+workspace then points its API calls at 8001. frontend/js/dashboard.js chooses
+the base URL: window.VIZU_API_BASE if set, otherwise empty (same origin) on
+port 3005, otherwise http://127.0.0.1:8001.
+
+Only public directories are mounted by the API process (frontend, engine,
+assets, houses). backend/.env is never served, and /health reports provider
+labels and status only, never key values.
+
+
+3. REPOSITORY MAP AND RESPONSIBILITIES
+--------------------------------------
+
+  index.html                 Original landing page, also served at "/". It has
+                             en/es copy and embeds viewer.html?house=apartment-4a
+                             in an iframe.
+  viewer.html                Original BigBangPlanner viewer, unchanged. Defaults
+                             to apartment-4a and calls only start(house).
+  SKILL.md                   Instructions for Claude when authoring house files.
+
+  engine/
+    engine.js                Scene assembly and the unchanged start(house) API:
+                             walls, openings, rooms, furniture, views, plan,
+                             measurement, animation loop and camera presets.
+    pieces.js, materials.js  Original procedural furniture and materials.
+    walk.js, floorplan.js    Collision-aware first-person navigation and scaled
+                             2D SVG plan with interior dimensions.
+    i18n.js, styles.css      English/Spanish UI strings and viewer styling.
+    materials-pbr.js         Twelve PBR presets with metre-based UV repeats.
+    lighting.js              CC0 HDRI via PMREM, sun/hemisphere/warm interior
+                             lights, day/warm/night modes, ACES tone mapping.
+    postprocess.js           Optional GTAO, restrained bloom, grading, SMAA,
+                             depth-of-field and OutputPass via EffectComposer.
+    architecture.js          Mangalore roofs, pillars, joists, verandahs,
+                             courtyards, cornices, frames and stairs.
+    interiors.js             Realistic furniture: sofas, beds, counters, fans,
+                             lamps, curtains, plants and verandah swing.
+    furniture-layout.js      Room classification and dimension-/opening-aware
+                             furniture placement when autoFurnish is enabled.
+    karnataka-assets.js      Lazy GLB loading with procedural fallbacks.
+    asset-placer.js          InstancedMesh placement and distance LOD.
+    webgpu-support.js        Capability probe only; WebGL2 is the renderer.
+
+  houses/<id>/
+    spec.json                Validated intermediate HouseSpec.
+    house.js                 Generated ES module consumed by both viewers.
+    apartment-4a             Original example, preserved.
+    karnataka-standard       Dimensioned PBR/HDRI reference house.
+
+  backend/
+    main.py                  FastAPI app, routers, static mounts, landing and
+                             original viewer routes, /health.
+    config.py                Lightweight .env loader (no extra dependency).
+    api/                     projects, generate, modify and model routes.
+    ai/                      Provider interface, Groq and Gemini providers,
+                             multi-key chain, prompts and JSON repair helpers.
+    validation/schemas.py    Pydantic HouseSpec and nested models.
+    geometry/                Defaults, feet-to-metres conversion, wall and
+                             opening derivation, validation, spec-to-house.js.
+    floorplan/               Upload parsing, deskew/contrast/crop/PDF handling,
+                             image diagnostics and optional Tesseract OCR.
+    storage/store.py         JSON-on-disk project storage.
+
+  frontend/
+    index.html               One page: creation form in the main column and a
+                             projects rail beside it (below it on narrow screens).
+    css/styles.css           Design tokens, sticky topbar/sidebar and responsive
+                             layout (single column at <=900 px).
+    js/dashboard.js          Tabs, form state, API calls, project rail, dialogs.
+    vizu-viewer.html         Enhanced viewer: original panel plus quality,
+                             lighting and camera controls, HUD and test hooks.
+    lib/rendering/           Typed qualityPresets.ts and the hand-compiled
+                             browser mirror qualityPresets.js (no build step).
+
+  assets/                    CC0 PBR maps, HDRIs, Karnataka GLBs, credits.
+  tools/                     Asset/texture fetch, GLB build, optional Blender
+                             renderer, browser smoke tests and validators.
+  tests/                     Pytest suite for schemas, AI chain, preprocessing,
+                             OCR, units, geometry and end-to-end creation.
+  docs/                      FORMAT.md plus architecture and validation reports.
+
+
+4. END-TO-END DATA FLOW
+-----------------------
+
+1. The user types a description or uploads a PNG/JPG/PDF on the single workspace
+   page, sets plot width/depth/units and chooses an architectural style.
+
+2. Uploaded plans are normalised locally first: EXIF rotation, dominant-run
+   deskew, CLAHE/adaptive contrast for faint lines, whitespace cropping, stable
+   800-2048 px resizing, and 180-DPI rasterisation of up to 8 PDF pages with the
+   most plan-like page selected (by dark ratio, contrast and sharpness). Image
+   diagnostics are deterministic and degrade to Pillow-only if OpenCV is absent.
+   Tesseract OCR (when installed) supplies up to 14 unverified room labels and
+   10 dimension hints parsed into metres from feet/inches, metres, mm or cm;
+   those hints and image diagnostics are included in both vision prompts, but
+   the model is told to trust conflicting pixels and record the conflict.
+
+3. POST /api/projects runs the provider chain. One Groq-family key and one
+   Gemini-family key interpret the image independently for cross-checking;
+   additional keys in a family are used on failures, and a third key may be
+   consulted when the top scores are within 12 points or OCR evidence is weak.
+   Text requests use the first working provider. Every response is normalised
+   and validated with Pydantic, and the candidate with the best evidence score
+   wins. The score combines validator problems, room count, aligned walls,
+   openings, plot coverage, out-of-bounds vertices, OCR label agreement and
+   reported confidence; disagreements are recorded in
+   metadata.unresolved_dimensions.
+
+4. The intermediate HouseSpec is canonicalised: feet are converted to metres
+   once (0.3048), a fallback plan is scaled to the requested user plot, missing
+   partitions and exterior walls are derived from room polygons, zero-thickness
+   AI centre-lines get real thickness, supplied openings are snapped onto real
+   walls, and sensible doors/windows are generated when omitted. Distinct rooms
+   that share an edge or meet at a T-junction remain valid geometry.
+
+5. The geometry validator reports review warnings, and the converter writes
+   houses/<project-id>/spec.json and house.js. If all AI keys fail, a dimensioned
+   default plan is stored so the viewer still opens a real model.
+
+6. The response carries has_model and warnings. Low-confidence plans carry
+   metadata.needs_review and compact reasons; the workspace opens a review dialog
+   where room names and plot dimensions can be corrected. POST
+   /api/projects/{id}/review refits the geometry with one uniform scale
+   (min(width/old_width, depth/old_depth), centred), applies corrected names to
+   rooms and floor room lists, marks the evidence reviewed, revalidates and
+   regenerates both files. High-confidence plans keep the one-click "Open in 3D"
+   path.
+
+7. The enhanced viewer loads the same house.js through ?house=<id>. Additive
+   engine modules add PBR/HDRI lighting, architecture, interiors, quality
+   presets and optional GLB instances. Procedural fallbacks remain available if
+   assets cannot be fetched.
+
+8. Natural-language changes go through POST /api/projects/{id}/modify, which
+   updates and validates spec.json only. The workspace then calls
+   POST /api/projects/{id}/generate-model to regenerate house.js before reloading
+   the viewer.
+
+
+5. BACKEND IMPLEMENTATION DETAILS
+---------------------------------
+
+Routes (all under /api unless noted):
+
+  POST /projects                 Create a project from text or an uploaded plan.
+  GET  /projects                 List projects with has_model and warnings.
+  GET  /projects/{id}            Get a stored spec and model status.
+  DELETE /projects/{id}          Remove the project directory.
+  POST /projects/{id}/generate-text      Reinterpret a text description; saves
+                                         spec.json only, no house.js.
+  POST /projects/{id}/generate-model     Revalidate and regenerate house.js;
+                                         unlike creation, it rejects on problems.
+  POST /projects/{id}/modify             Apply a natural-language change; saves
+                                         spec.json only, no house.js.
+  POST /projects/{id}/review             Apply confirmed labels/plot and refit.
+  GET  /projects/{id}/model              Return /houses/{id}/house.js URL.
+  GET  /health                          Status and provider labels only.
+
+Routers are registered before static mounts so API paths take precedence. A
+project is an 8-character UUID directory under houses/. Uploads are capped at
+25 MB (.png/.jpg/.jpeg/.pdf). Validation problems during creation are warnings;
+the model is still written so the viewer always has something real to open.
+
+Provider chain: backend/ai/provider.py builds one provider per configured key -
+every Groq key first (groq, groq-2, ...), then every Gemini key (gemini,
+gemini-2, ...). GROQ_API_KEYS / GEMINI_API_KEYS are comma- or newline-separated
+and take priority over the legacy single-key variables; duplicates are removed.
+A key is skipped when unavailable, rate-limited or schema-invalid. With no keys
+configured, the chain raises a setup error, which creation catches and turns
+into a dimensioned fallback plan. Groq uses Chat Completions with JSON mode
+(openai/gpt-oss-120b for text and qwen/qwen3.8-27b for vision by default);
+Gemini is the structured-JSON fallback with the model taken from GEMINI_MODEL
+(the provider's built-in default is gemini-2.5-pro, while .env.example suggests
+gemini-3.6-flash). The Gemini module reduces the Pydantic JSON Schema to keys
+the API accepts and resolves $defs/$ref. No AI-generated JavaScript is executed:
+only data is accepted. Truncated vision JSON prefixes are repaired before
+validation.
+
+Vision normalisation unwraps up to three nested {"house": ...} envelopes,
+derives metre polygons from room vertices or pixel wall segments, preserves
+L-shape vertices, applies one uniform scale and centring to fit the user's plot,
+and transforms any walls and openings returned by the model with the rooms
+instead of discarding them.
+
+prepare_spec() applies, in order: Pydantic validation, feet-to-metres conversion
+(idempotent), wall normalisation (zero-thickness centre lines get 0.12 m
+partitions / 0.23 m exterior thickness and reversed rectangles are
+canonicalised), defaults from the 12 x 9 m coastal-Karnataka fallback only when
+rooms and walls are both empty, derivation of missing walls from room edges with
+collinear runs merged, and generation/snapping of doors and windows onto real
+walls. architecture_for() then derives roof, beams, verandahs, courtyards,
+pillars, sun vector and walk start/lookAt from the actual room polygons.
+
+HouseSpec fields include plot, building footprint/floors, rooms, walls, doors,
+windows, roof, materials, furniture, architectural_style and metadata
+(source, confidence, unresolved_dimensions, needs_review, vision_evidence). A
+model validator flattens rooms nested under floors into top-level rooms while
+preserving floor heights. Validation checks bounding-box room overlap (shared
+edges allowed), parallel wall overlaps (T-junctions allowed), doors/windows on
+real walls, and rooms inside the building footprint with on-edge tolerance.
+spec_to_house_js() emits an ES module with name, ceilingHeight, doorHeight 2.03,
+architecturalStyle, walls, doors, windows, rooms, furniture and architecture
+fields from spec.building.architecture or architecture_for(spec).
+
+Backend dependencies are listed in backend/requirements.txt (FastAPI, uvicorn,
+google-genai, pydantic, python-multipart, Pillow, groq). OpenCV, Tesseract and
+pdfinfo/pdftoppm are optional and the code degrades gracefully without them;
+Blender is not used by any backend route. backend/config.py reads backend/.env
+and the repo-root .env once, without overriding real process environment
+variables.
+
+
+6. WORKSPACE FRONTEND IMPLEMENTATION
+------------------------------------
+
+frontend/index.html is deliberately a single page, not two page modes: the Build
+section and the Projects rail are visible together, and the top-bar nav links
+are in-page anchors (#create, #projects). frontend/css/styles.css defines an
+"architect's drawing sheet" palette with limestone, teak, laterite and patina
+tokens; .shell is a grid of form plus a 320 px sticky sidebar that drops below
+the form at narrow widths.
+
+frontend/js/dashboard.js (class VizuApp) manages:
+
+  * tab switching between text description and floor-plan upload;
+  * a live SVG plot diagram whose rectangle and labels follow width/depth/units;
+  * click-to-browse and drag-and-drop upload with the selected file;
+  * progress bar, result messages and automatic review dialog when
+    metadata.needs_review is true;
+  * project list with Open in 3D, Generate 3D, Modify, Delete and review actions;
+  * /health polling every 5 seconds and project refresh every 8 seconds;
+  * dialogs for confirmation, natural-language modification and plan review.
+
+Generation builds FormData with architectural_style, optional plot fields and
+either description or file, then POSTs /api/projects. "Cancel" only resets the
+UI; there is no server-side cancellation endpoint. Open in 3D appears only for
+projects that actually have a generated model, so a blank viewer cannot be
+opened. The workspace itself is static English; en/es localization lives in the
+viewers, not in the dashboard.
+
+
+7. VIEWERS, ENGINE AND HOUSE CONTRACT
+-------------------------------------
+
+frontend/vizu-viewer.html mounts the same engine as viewer.html and keeps the
+original window.__house API (scene, camera, controls, renderer, house, rooms,
+showSingle, exitSingle, openPlan, startWalk, interactives, walk, pbrReady,
+fullView, topView, flyTo, cameraPresets, architectureGroup, setCamera,
+renderDirect, setRenderOverride, render). It adds window.__vizu with scene,
+camera, controls, renderer, house, H, quality/post/lighting getters, setQuality,
+setLightingMode, assetStats and presets. It defaults to karnataka-standard,
+validates ?house against /^[a-z0-9-]+$/, dynamically imports houses/<id>/house.js
+and calls start(house). On a missing model it shows a message in #stats.
+
+The enhanced viewer adds quality/lighting/walk-speed controls, a camera preset
+bar (full, front, side, top, isometric, exterior orbit, interior orbit, plus
+the engine's walk/measure/plan modes), a still depth-of-field toggle and a HUD
+showing fps, draw calls, triangles, quality/post state, WebGL2, WebGPU tier,
+shadow size, GLB count and three.js revision. Camera presets are owned by
+engine.js (window.__house.cameraPresets), so the mounted house is never
+replaced. Bounds are computed from room polygons and walls, not the ground plane.
+
+viewer.html remains the legacy viewer: it calls only start(house), exposes the
+original panel, and does not import lighting, post-processing, quality or GLB
+modules. index.html is the legacy landing page with en/es copy and an embedded
+original viewer.
+
+Base engine (engine/engine.js):
+
+  * WebGLRenderer with SRGB output, ACES filmic tone mapping, PCFShadowMap and
+    pixel ratio capped at 2; CSS2DRenderer for room labels; OrbitControls with
+    damping, orbit/pan/zoom and keyboard panning.
+  * Walls are cut into segments around doors/windows, with lintels, sills,
+    architraves, handles and swing/sliding animation; furniture is drawn from
+    merged PIECES, ARCHITECTURE_PIECES, INTERIOR_PIECES and house.pieces.
+  * Optional house fields (roof, verandahs, courtyards, ceilingBeams, pillars,
+    architecturalFeatures) are added by architecture.js; furniture is
+    hand-authored via house.furniture or generated by autoFurnish() only when
+    the list is empty.
+  * Room cards, double-click/long-press room isolation, wall-height slider,
+    furniture/name toggles, a two-click measuring tool, a scaled SVG plan with
+    swing arcs and interior dimensions (K = 78.73 px/m), and first-person walk.
+  * walk.js uses eye height 1.6 m, body radius 0.25 m and 0.3 m step-up, checks
+    collisions at knee and chest height, supports W/A/S/D/arrows, Shift for
+    sidestep/look, pointer lock with drag-look fallback, object interaction
+    within 2.5 m and Esc to exit.
+  * i18n.js supports en/es, follows browser language or ?lang=en|es, translates
+    strings and {en, es} fields, and preserves query parameters on flag clicks.
+
+A house is an ES module with export default { name, description, credits,
+ceilingHeight, doorHeight, sun, walk, walls, doors, windows, rooms, furniture,
+optional pieces and VIZU extension fields }. Coordinates are metres, x east,
+y south on the plan (y is height in 3D); walls are face-to-face rectangles,
+doors/windows are openings, and room polygons are interior floor outlines.
+
+
+8. RENDERING IMPLEMENTATION
+---------------------------
+
+Materials: twelve PBR presets (teak, stone, laterite, brick, Mangalore tiles,
+granite, terrazzo, lime plaster, concrete, brass, steel, glass) use real CC0 map
+sets indexed by assets/textures/pbr/index.json at 512/1024 px with metre-based
+UV repeats (texture.repeat = 1 / tile). Base colour uses sRGB; data maps use no
+colour space. Materials are created immediately and upgraded in place when maps
+arrive; missing maps fall back to the original procedural materials.
+
+Lighting: assets/environment/hdri/noon_grass_1k.hdr is loaded with HDRLoader
+(r186; RGBELoader is deprecated) and prefiltered with PMREMGenerator;
+RoomEnvironment remains until it loads or if it fails. The sun shadow camera is
+fitted to house bounds and uses PCFShadowMap. Day, warm and night modes change
+sun/hemisphere/environment intensity and warm interior point lights placed from
+room polygons at ceiling height; they do not move the sun. ACES filmic tone
+mapping and preset-controlled exposure are applied.
+
+Post-processing: dynamically imported EffectComposer with RenderPass, optional
+GTAOPass, restrained UnrealBloomPass, GradeShader, OutputPass, optional SMAAPass
+and optional BokehPass for still depth-of-field. Any addon failure falls back to
+the engine's direct render path (H.renderDirect). There is no claim of
+Lumen-style real-time global illumination.
+
+Quality presets (typed source qualityPresets.ts, browser mirror
+qualityPresets.js):
+
+  low / Performance  1024 px shadows, 512 px textures, pixel ratio <= 1, no post
+  medium / Balanced  2048 px shadows, 1024 px textures, <= 1.5, no post (default)
+  high / High        2048 px shadows, 1024 px textures, <= 2, GTAO + bloom
+  ultra / Ultra      4096 px shadows, up to 2048 px textures, <= 2,
+                     GTAO + bloom + SMAA where supported
+
+All presets keep ACES tone mapping, sRGB output, shadows enabled and instancing
+flags. "performance" and "balanced" are aliases. detectQuality() returns low
+for mobile UA, <=4 cores or <=4 GB memory, high for >=8 cores and >=8 GB, and
+medium otherwise; Auto is opt-in and never overrides an explicit URL/UI choice.
+Presets change renderer settings only, never architectural dimensions.
+
+GLB/Blender: tools/build_karnataka_glb.py generates 14 real glTF binaries;
+engine/karnataka-assets.js loads them lazily with GLTFLoader/DRACOLoader,
+retries a manifest fetch after 250 ms and falls back to procedural geometry on
+failure. asset-placer.js places declared assetInstances with one InstancedMesh
+per source mesh and optional distance LOD. tools/blender_render.py is optional
+and only produces Cycles stills or a combined GLB export; it is not part of
+browser walkthroughs. WebGPU is probed but not enabled - WebGL2 is the
+production renderer.
+
+
+9. VALIDATION AND VERIFICATION
+------------------------------
+
+    python3 tools/validate_assets.py       PBR maps, HDRIs, GLBs, manifest, house
+    node tools/validate_vizu.mjs           Browser end-to-end checks (needs Chrome)
+    node tools/check_viewer.mjs '<url>'    Smoke test + screenshot for a viewer
+    python3 -m pytest tests                Backend, geometry and project tests
+
+Results are recorded in docs/asset-validation-report.json and
+docs/validation-report.json; before/after screenshots live in docs/screenshots/.
+The documented runs passed 10/10 asset checks, 12/12 browser checks and 35
+pytest tests. Headless Chrome used SwiftShader, so its 1-2 fps figure is a
+software-rendering number, not a GPU benchmark.
+
+At the time of writing, the live single-port server on 3005 answered /health
+with status ok, the workspace and enhanced viewer returned HTTP 200, and
+GET /api/projects returned stored projects. Local uncommitted changes are
+limited to README.md, backend/main.py, docs/validation-report.json,
+frontend/js/dashboard.js and houses/f3cae54c/spec.json (single-port serving and
+API-base selection plus documentation/report updates).
+
+
+10. COMPATIBILITY AND KNOWN LIMITATIONS
+---------------------------------------
+
+Preserved: start(house), all original window.__house keys, viewer.html, the
+landing page, houses/apartment-4a/house.js, original furniture pieces, wall
+height slider, room isolation, measure tool, 2D plan and en/es localization.
+New house fields (architecturalStyle, architecturalFeatures, roof, verandahs,
+courtyards, ceilingBeams, pillars, assetInstances, autoFurnish) are optional, so
+older houses render exactly as before. The dashboard itself is English only.
+
+Remaining limits: no real-time GI or cascaded/Lumen-style shadows; glass uses a
+dielectric material rather than physical transmission; artificial lights are
+point lights, not area lights; day/night presets change intensities but do not
+move the sun; WebGPU is probe-only; SMAA depends on antialias/pixel-ratio
+conditions. Blender output was syntax-checked but not rendered because Blender
+is unavailable here; only Chromium was available for browser validation. Real
+GPU FPS, memory on target devices and Safari/Firefox still need manual QA. Floor
+plans with unreadable handwriting, severe fading or non-orthogonal sketches can
+still be ambiguous; the human review step handles those cases, and unreadable
+openings are derived from adjacency rather than guaranteed exact positions.
+Only the first eight PDF pages are inspected, and PDF rasterisation needs
+pdfinfo/pdftoppm installed to work.
+
+For deeper detail see docs/ARCHITECTURE.md (design, AI and data flow),
+docs/RENDERING_ARCHITECTURE.md (implemented rendering pipeline and validation)
+and docs/FORMAT.md (house data contract and piece list).

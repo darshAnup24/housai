@@ -1,0 +1,792 @@
+{
+  "plot": {
+    "width": 12.192,
+    "depth": 18.288,
+    "units": "m"
+  },
+  "building": {
+    "footprint": [
+      [
+        0,
+        0
+      ],
+      [
+        12.192,
+        0
+      ],
+      [
+        12.192,
+        18.288
+      ],
+      [
+        0,
+        18.288
+      ]
+    ],
+    "floors": [
+      {
+        "height": 3.0,
+        "rooms": [
+          "verandah",
+          "parking",
+          "garden",
+          "living_room",
+          "courtyard",
+          "kitchen_dining",
+          "bedroom1",
+          "bedroom2",
+          "bedroom3",
+          "bathroom1",
+          "bathroom2",
+          "bathroom3",
+          "common_bathroom"
+        ]
+      }
+    ]
+  },
+  "floors": [],
+  "rooms": [
+    {
+      "id": "verandah",
+      "name": "Front Verandah",
+      "polygon": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          12.192,
+          0.0
+        ],
+        [
+          12.192,
+          2.0
+        ],
+        [
+          0.0,
+          2.0
+        ]
+      ],
+      "floor": "wood",
+      "floor_color": null,
+      "text": null,
+      "level": 0.0,
+      "outdoor": true
+    },
+    {
+      "id": "parking",
+      "name": "Parking",
+      "polygon": [
+        [
+          0.0,
+          2.0
+        ],
+        [
+          6.0,
+          2.0
+        ],
+        [
+          6.0,
+          7.0
+        ],
+        [
+          0.0,
+          7.0
+        ]
+      ],
+      "floor": "concrete",
+      "floor_color": null,
+      "text": null,
+      "level": 0.0,
+      "outdoor": true
+    },
+    {
+      "id": "garden",
+      "name": "Garden",
+      "polygon": [
+        [
+          6.0,
+          2.0
+        ],
+        [
+          12.192,
+          2.0
+        ],
+        [
+          12.192,
+          7.0
+        ],
+        [
+          6.0,
+          7.0
+        ]
+      ],
+      "floor": "concrete",
+      "floor_color": null,
+      "text": null,
+      "level": 0.0,
+      "outdoor": true
+    },
+    {
+      "id": "living_room",
+      "name": "Living Room",
+      "polygon": [
+        [
+          0.0,
+          7.0
+        ],
+        [
+          12.192,
+          7.0
+        ],
+        [
+          12.192,
+          12.0
+        ],
+        [
+          0.0,
+          12.0
+        ]
+      ],
+      "floor": "tile",
+      "floor_color": null,
+      "text": null,
+      "level": 0.0,
+      "outdoor": false
+    },
+    {
+      "id": "courtyard",
+      "name": "Courtyard",
+      "polygon": [
+        [
+          4.0,
+          12.0
+        ],
+        [
+          7.192,
+          12.0
+        ],
+        [
+          7.192,
+          15.0
+        ],
+        [
+          4.0,
+          15.0
+        ]
+      ],
+      "floor": "concrete",
+      "floor_color": null,
+      "text": null,
+      "level": 0.0,
+      "outdoor": true
+    },
+    {
+      "id": "kitchen_dining",
+      "name": "Kitchen & Dining",
+      "polygon": [
+        [
+          7.192,
+          12.0
+        ],
+        [
+          12.192,
+          12.0
+        ],
+        [
+          12.192,
+          18.288
+        ],
+        [
+          7.192,
+          18.288
+        ]
+      ],
+      "floor": "tile",
+      "floor_color": null,
+      "text": null,
+      "level": 0.0,
+      "outdoor": false
+    },
+    {
+      "id": "bedroom1",
+      "name": "Bedroom 1",
+      "polygon": [
+        [
+          0.0,
+          12.0
+        ],
+        [
+          4.0,
+          12.0
+        ],
+        [
+          4.0,
+          14.5
+        ],
+        [
+          0.0,
+          14.5
+        ]
+      ],
+      "floor": "carpet",
+      "floor_color": null,
+      "text": null,
+      "level": 0.0,
+      "outdoor": false
+    },
+    {
+      "id": "bedroom2",
+      "name": "Bedroom 2",
+      "polygon": [
+        [
+          0.0,
+          14.5
+        ],
+        [
+          4.0,
+          14.5
+        ],
+        [
+          4.0,
+          16.5
+        ],
+        [
+          0.0,
+          16.5
+        ]
+      ],
+      "floor": "carpet",
+      "floor_color": null,
+      "text": null,
+      "level": 0.0,
+      "outdoor": false
+    },
+    {
+      "id": "bedroom3",
+      "name": "Bedroom 3",
+      "polygon": [
+        [
+          0.0,
+          16.5
+        ],
+        [
+          4.0,
+          16.5
+        ],
+        [
+          4.0,
+          18.288
+        ],
+        [
+          0.0,
+          18.288
+        ]
+      ],
+      "floor": "carpet",
+      "floor_color": null,
+      "text": null,
+      "level": 0.0,
+      "outdoor": false
+    },
+    {
+      "id": "bathroom1",
+      "name": "Bedroom 1 Bathroom",
+      "polygon": [
+        [
+          3.5,
+          12.0
+        ],
+        [
+          4.0,
+          12.0
+        ],
+        [
+          4.0,
+          13.5
+        ],
+        [
+          3.5,
+          13.5
+        ]
+      ],
+      "floor": "tile",
+      "floor_color": null,
+      "text": null,
+      "level": 0.0,
+      "outdoor": false
+    },
+    {
+      "id": "bathroom2",
+      "name": "Bedroom 2 Bathroom",
+      "polygon": [
+        [
+          3.5,
+          14.5
+        ],
+        [
+          4.0,
+          14.5
+        ],
+        [
+          4.0,
+          16.0
+        ],
+        [
+          3.5,
+          16.0
+        ]
+      ],
+      "floor": "tile",
+      "floor_color": null,
+      "text": null,
+      "level": 0.0,
+      "outdoor": false
+    },
+    {
+      "id": "bathroom3",
+      "name": "Bedroom 3 Bathroom",
+      "polygon": [
+        [
+          3.5,
+          16.5
+        ],
+        [
+          4.0,
+          16.5
+        ],
+        [
+          4.0,
+          18.288
+        ],
+        [
+          3.5,
+          18.288
+        ]
+      ],
+      "floor": "tile",
+      "floor_color": null,
+      "text": null,
+      "level": 0.0,
+      "outdoor": false
+    },
+    {
+      "id": "common_bathroom",
+      "name": "Common Bathroom",
+      "polygon": [
+        [
+          8.192,
+          7.0
+        ],
+        [
+          9.192,
+          7.0
+        ],
+        [
+          9.192,
+          9.0
+        ],
+        [
+          8.192,
+          9.0
+        ]
+      ],
+      "floor": "tile",
+      "floor_color": null,
+      "text": null,
+      "level": 0.0,
+      "outdoor": false
+    }
+  ],
+  "walls": [
+    {
+      "rect": [
+        0.0,
+        -0.23,
+        12.192,
+        0.1
+      ],
+      "thickness": 0.23,
+      "finish": "paint",
+      "height": null
+    },
+    {
+      "rect": [
+        0.0,
+        1.88,
+        12.192,
+        2.12
+      ],
+      "thickness": 0.23,
+      "finish": "paint",
+      "height": null
+    },
+    {
+      "rect": [
+        0.0,
+        6.88,
+        12.192,
+        7.12
+      ],
+      "thickness": 0.23,
+      "finish": "paint",
+      "height": null
+    },
+    {
+      "rect": [
+        8.192,
+        9.0,
+        9.192,
+        9.23
+      ],
+      "thickness": 0.23,
+      "finish": "paint",
+      "height": null
+    },
+    {
+      "rect": [
+        0.0,
+        11.88,
+        12.192,
+        12.12
+      ],
+      "thickness": 0.23,
+      "finish": "paint",
+      "height": null
+    },
+    {
+      "rect": [
+        3.5,
+        13.5,
+        4.0,
+        13.73
+      ],
+      "thickness": 0.23,
+      "finish": "paint",
+      "height": null
+    },
+    {
+      "rect": [
+        0.0,
+        14.38,
+        4.0,
+        14.62
+      ],
+      "thickness": 0.23,
+      "finish": "paint",
+      "height": null
+    },
+    {
+      "rect": [
+        4.0,
+        15.0,
+        7.192,
+        15.23
+      ],
+      "thickness": 0.23,
+      "finish": "paint",
+      "height": null
+    },
+    {
+      "rect": [
+        3.5,
+        16.0,
+        4.0,
+        16.23
+      ],
+      "thickness": 0.23,
+      "finish": "paint",
+      "height": null
+    },
+    {
+      "rect": [
+        0.0,
+        16.38,
+        4.0,
+        16.62
+      ],
+      "thickness": 0.23,
+      "finish": "paint",
+      "height": null
+    },
+    {
+      "rect": [
+        0.0,
+        18.188,
+        12.192,
+        18.518
+      ],
+      "thickness": 0.23,
+      "finish": "paint",
+      "height": null
+    },
+    {
+      "rect": [
+        -0.23,
+        0.0,
+        0.1,
+        18.288
+      ],
+      "thickness": 0.23,
+      "finish": "paint",
+      "height": null
+    },
+    {
+      "rect": [
+        3.27,
+        12.0,
+        3.5,
+        13.5
+      ],
+      "thickness": 0.23,
+      "finish": "paint",
+      "height": null
+    },
+    {
+      "rect": [
+        3.27,
+        14.5,
+        3.5,
+        16.0
+      ],
+      "thickness": 0.23,
+      "finish": "paint",
+      "height": null
+    },
+    {
+      "rect": [
+        3.27,
+        16.5,
+        3.5,
+        18.288
+      ],
+      "thickness": 0.23,
+      "finish": "paint",
+      "height": null
+    },
+    {
+      "rect": [
+        3.88,
+        12.0,
+        4.12,
+        18.288
+      ],
+      "thickness": 0.23,
+      "finish": "paint",
+      "height": null
+    },
+    {
+      "rect": [
+        5.88,
+        2.0,
+        6.12,
+        7.0
+      ],
+      "thickness": 0.23,
+      "finish": "paint",
+      "height": null
+    },
+    {
+      "rect": [
+        7.072,
+        12.0,
+        7.312,
+        18.288
+      ],
+      "thickness": 0.23,
+      "finish": "paint",
+      "height": null
+    },
+    {
+      "rect": [
+        7.962,
+        7.0,
+        8.192,
+        9.0
+      ],
+      "thickness": 0.23,
+      "finish": "paint",
+      "height": null
+    },
+    {
+      "rect": [
+        9.192,
+        7.0,
+        9.422,
+        9.0
+      ],
+      "thickness": 0.23,
+      "finish": "paint",
+      "height": null
+    },
+    {
+      "rect": [
+        12.092,
+        0.0,
+        12.422,
+        18.288
+      ],
+      "thickness": 0.23,
+      "finish": "paint",
+      "height": null
+    }
+  ],
+  "doors": [
+    {
+      "opening": [
+        5.88,
+        2.1,
+        6.12,
+        2.8
+      ],
+      "type": "swing",
+      "opens_to": null,
+      "hinges": "west",
+      "height": null
+    },
+    {
+      "opening": [
+        5.88,
+        6.2,
+        6.12,
+        6.9
+      ],
+      "type": "swing",
+      "opens_to": null,
+      "hinges": "west",
+      "height": null
+    },
+    {
+      "opening": [
+        9.192,
+        8.2,
+        9.422,
+        8.9
+      ],
+      "type": "swing",
+      "opens_to": null,
+      "hinges": "east",
+      "height": null
+    }
+  ],
+  "windows": [
+    {
+      "opening": [
+        12.092,
+        3.65,
+        12.422,
+        4.35
+      ],
+      "sill": 1.0,
+      "height": 1.5
+    },
+    {
+      "opening": [
+        5.88,
+        2.1,
+        6.12,
+        2.8
+      ],
+      "sill": 1.0,
+      "height": 1.5
+    },
+    {
+      "opening": [
+        5.65,
+        18.188,
+        6.35,
+        18.518
+      ],
+      "sill": 1.0,
+      "height": 1.5
+    }
+  ],
+  "roof": {
+    "style": "sloping",
+    "material": "Mangalore tile",
+    "overhang": 0.5
+  },
+  "materials": {
+    "walls": "natural stone",
+    "floors": "tile",
+    "roof": "Mangalore tile",
+    "pillars": "wood"
+  },
+  "furniture": [
+    {
+      "type": "sofa",
+      "x": 6.0,
+      "y": 9.0,
+      "facing": "south",
+      "width": null,
+      "depth": null,
+      "height": null,
+      "elevation": null,
+      "color": null,
+      "finish": null
+    },
+    {
+      "type": "dining_table",
+      "x": 9.5,
+      "y": 15.0,
+      "facing": "north",
+      "width": null,
+      "depth": null,
+      "height": null,
+      "elevation": null,
+      "color": null,
+      "finish": null
+    },
+    {
+      "type": "bed",
+      "x": 2.0,
+      "y": 13.0,
+      "facing": "east",
+      "width": null,
+      "depth": null,
+      "height": null,
+      "elevation": null,
+      "color": null,
+      "finish": null
+    },
+    {
+      "type": "bed",
+      "x": 2.0,
+      "y": 15.5,
+      "facing": "east",
+      "width": null,
+      "depth": null,
+      "height": null,
+      "elevation": null,
+      "color": null,
+      "finish": null
+    },
+    {
+      "type": "bed",
+      "x": 2.0,
+      "y": 17.0,
+      "facing": "east",
+      "width": null,
+      "depth": null,
+      "height": null,
+      "elevation": null,
+      "color": null,
+      "finish": null
+    }
+  ],
+  "architectural_style": "north_karnataka",
+  "metadata": {
+    "source": "text",
+    "confidence": 0.88,
+    "unresolved_dimensions": [
+      "living room size",
+      "bedroom sizes",
+      "courtyard size",
+      "kitchen size",
+      "parking size",
+      "garden size"
+    ],
+    "needs_review": false,
+    "vision_evidence": null
+  }
+}

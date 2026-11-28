@@ -96,6 +96,16 @@ python3 -m uvicorn backend.main:app --host 127.0.0.1 --port 8001
 # http://localhost:8001/health
 ```
 
+To run the whole VIZU workspace on a single port (for example `3005`), use the
+FastAPI process instead of a separate static server:
+```bash
+python3 -m uvicorn backend.main:app --host 127.0.0.1 --port 3005
+# http://localhost:3005/frontend/index.html
+```
+The dashboard detects port `3005` and calls the API on the same origin; the
+legacy split setup (`http.server` + API on `8001`) still works unchanged. Only
+public directories are mounted, so `backend/.env` is never served.
+
 ### 3. VIZU workspace
 Serve the repo root (step 1) and open:
 - `http://localhost:8000/frontend/index.html` — one page: text/plan creation form in the main column, projects in a right-hand rail (below it on narrow screens)

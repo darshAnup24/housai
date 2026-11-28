@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-11-25T07:24:31.155Z",
-  "base": "http://127.0.0.1:8123",
+  "generatedAt": "2026-11-25T16:08:37.741Z",
+  "base": "http://127.0.0.1:3005",
   "checks": [
     {
       "name": "standard house renders real geometry",
@@ -53,15 +53,15 @@
       "detail": {
         "moves": {
           "vFull": 7.26,
-          "vFront": 0.76,
-          "vSide": 19.08,
+          "vFront": 0.4,
+          "vSide": 18.92,
           "vTop": 26.78,
           "vIso": 21.01,
           "vOrbitExt": 0,
           "vOrbitInt": 20.4
         },
         "frames": {
-          "vFull": 2,
+          "vFull": 3,
           "vFront": 2,
           "vSide": 2,
           "vTop": 2,
@@ -95,8 +95,8 @@
       "detail": {
         "webgl2": true,
         "glVersion": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
-        "fps": 1,
-        "memoryMB": 24.2,
+        "fps": 0.8,
+        "memoryMB": 23.2,
         "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/146.0.0.0 Safari/537.36",
         "secure": true
       }

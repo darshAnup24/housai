@@ -1,0 +1,845 @@
+{
+  "plot": {
+    "width": 12.192,
+    "depth": 18.288,
+    "units": "m"
+  },
+  "building": null,
+  "floors": [],
+  "rooms": [
+    {
+      "id": "garage_1",
+      "name": "Garage",
+      "polygon": [
+        [
+          0.0,
+          9.15
+        ],
+        [
+          4.57,
+          9.15
+        ],
+        [
+          4.57,
+          18.29
+        ],
+        [
+          0.0,
+          18.29
+        ]
+      ],
+      "floor": "wood",
+      "floor_color": null,
+      "text": null,
+      "level": 0.0,
+      "outdoor": false
+    },
+    {
+      "id": "bath_2",
+      "name": "Bath",
+      "polygon": [
+        [
+          4.57,
+          13.72
+        ],
+        [
+          7.32,
+          13.72
+        ],
+        [
+          7.32,
+          18.29
+        ],
+        [
+          4.57,
+          18.29
+        ]
+      ],
+      "floor": "tile",
+      "floor_color": null,
+      "text": null,
+      "level": 0.0,
+      "outdoor": false
+    },
+    {
+      "id": "terrace_south_3",
+      "name": "Terrace",
+      "polygon": [
+        [
+          4.57,
+          13.72
+        ],
+        [
+          7.32,
+          13.72
+        ],
+        [
+          7.32,
+          18.29
+        ],
+        [
+          4.57,
+          18.29
+        ]
+      ],
+      "floor": "concrete",
+      "floor_color": null,
+      "text": null,
+      "level": 0.0,
+      "outdoor": true
+    },
+    {
+      "id": "gym_4",
+      "name": "Gym",
+      "polygon": [
+        [
+          4.57,
+          9.15
+        ],
+        [
+          7.32,
+          9.15
+        ],
+        [
+          7.32,
+          13.72
+        ],
+        [
+          4.57,
+          13.72
+        ]
+      ],
+      "floor": "wood",
+      "floor_color": null,
+      "text": null,
+      "level": 0.0,
+      "outdoor": false
+    },
+    {
+      "id": "terrace_main_5",
+      "name": "Terrace",
+      "polygon": [
+        [
+          7.32,
+          9.15
+        ],
+        [
+          12.19,
+          9.15
+        ],
+        [
+          12.19,
+          18.29
+        ],
+        [
+          7.32,
+          18.29
+        ]
+      ],
+      "floor": "concrete",
+      "floor_color": null,
+      "text": null,
+      "level": 0.0,
+      "outdoor": true
+    },
+    {
+      "id": "guest_bedroom_6",
+      "name": "Guest Bedroom",
+      "polygon": [
+        [
+          9.15,
+          4.57
+        ],
+        [
+          12.19,
+          4.57
+        ],
+        [
+          12.19,
+          9.15
+        ],
+        [
+          9.15,
+          9.15
+        ]
+      ],
+      "floor": "wood",
+      "floor_color": null,
+      "text": null,
+      "level": 0.0,
+      "outdoor": false
+    },
+    {
+      "id": "guest_bath_7",
+      "name": "Guest Bath",
+      "polygon": [
+        [
+          9.15,
+          2.75
+        ],
+        [
+          12.19,
+          2.75
+        ],
+        [
+          12.19,
+          4.57
+        ],
+        [
+          9.15,
+          4.57
+        ]
+      ],
+      "floor": "tile",
+      "floor_color": null,
+      "text": null,
+      "level": 0.0,
+      "outdoor": false
+    },
+    {
+      "id": "hall_8",
+      "name": "Hall",
+      "polygon": [
+        [
+          9.15,
+          0.0
+        ],
+        [
+          12.19,
+          0.0
+        ],
+        [
+          12.19,
+          2.75
+        ],
+        [
+          9.15,
+          2.75
+        ]
+      ],
+      "floor": "wood",
+      "floor_color": null,
+      "text": null,
+      "level": 0.0,
+      "outdoor": false
+    },
+    {
+      "id": "kitchen_9",
+      "name": "Kitchen",
+      "polygon": [
+        [
+          7.32,
+          0.0
+        ],
+        [
+          9.15,
+          0.0
+        ],
+        [
+          9.15,
+          2.75
+        ],
+        [
+          7.32,
+          2.75
+        ]
+      ],
+      "floor": "tile",
+      "floor_color": null,
+      "text": null,
+      "level": 0.0,
+      "outdoor": false
+    },
+    {
+      "id": "wine_cellar_10",
+      "name": "Wine Cellar",
+      "polygon": [
+        [
+          9.15,
+          0.0
+        ],
+        [
+          12.19,
+          0.0
+        ],
+        [
+          12.19,
+          2.75
+        ],
+        [
+          9.15,
+          2.75
+        ]
+      ],
+      "floor": "wood",
+      "floor_color": null,
+      "text": null,
+      "level": 0.0,
+      "outdoor": false
+    },
+    {
+      "id": "dining_11",
+      "name": "Dining",
+      "polygon": [
+        [
+          5.49,
+          0.0
+        ],
+        [
+          7.32,
+          0.0
+        ],
+        [
+          7.32,
+          4.57
+        ],
+        [
+          5.49,
+          4.57
+        ]
+      ],
+      "floor": "wood",
+      "floor_color": null,
+      "text": null,
+      "level": 0.0,
+      "outdoor": false
+    },
+    {
+      "id": "living_12",
+      "name": "Living",
+      "polygon": [
+        [
+          2.75,
+          0.0
+        ],
+        [
+          5.49,
+          0.0
+        ],
+        [
+          5.49,
+          4.57
+        ],
+        [
+          2.75,
+          4.57
+        ]
+      ],
+      "floor": "wood",
+      "floor_color": null,
+      "text": null,
+      "level": 0.0,
+      "outdoor": false
+    },
+    {
+      "id": "laundry_13",
+      "name": "Laundry",
+      "polygon": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          2.75,
+          0.0
+        ],
+        [
+          2.75,
+          4.57
+        ],
+        [
+          0.0,
+          4.57
+        ]
+      ],
+      "floor": "wood",
+      "floor_color": null,
+      "text": null,
+      "level": 0.0,
+      "outdoor": false
+    }
+  ],
+  "walls": [
+    {
+      "rect": [
+        0.0,
+        -0.23,
+        12.19,
+        0.0
+      ],
+      "thickness": 0.23,
+      "finish": "paint",
+      "height": null
+    },
+    {
+      "rect": [
+        0.0,
+        0.0,
+        12.19,
+        0.15
+      ],
+      "thickness": 0.23,
+      "finish": "paint",
+      "height": null
+    },
+    {
+      "rect": [
+        7.32,
+        2.63,
+        12.19,
+        2.98
+      ],
+      "thickness": 0.23,
+      "finish": "paint",
+      "height": null
+    },
+    {
+      "rect": [
+        9.15,
+        4.45,
+        12.19,
+        4.69
+      ],
+      "thickness": 0.23,
+      "finish": "paint",
+      "height": null
+    },
+    {
+      "rect": [
+        0.0,
+        4.57,
+        7.32,
+        4.8
+      ],
+      "thickness": 0.23,
+      "finish": "paint",
+      "height": null
+    },
+    {
+      "rect": [
+        0.0,
+        8.92,
+        12.19,
+        9.15
+      ],
+      "thickness": 0.23,
+      "finish": "paint",
+      "height": null
+    },
+    {
+      "rect": [
+        9.15,
+        9.15,
+        12.19,
+        9.27
+      ],
+      "thickness": 0.23,
+      "finish": "paint",
+      "height": null
+    },
+    {
+      "rect": [
+        4.57,
+        13.6,
+        7.32,
+        13.84
+      ],
+      "thickness": 0.23,
+      "finish": "paint",
+      "height": null
+    },
+    {
+      "rect": [
+        0.0,
+        18.14,
+        12.19,
+        18.52
+      ],
+      "thickness": 0.23,
+      "finish": "paint",
+      "height": null
+    },
+    {
+      "rect": [
+        -0.23,
+        0.0,
+        0.0,
+        4.57
+      ],
+      "thickness": 0.23,
+      "finish": "paint",
+      "height": null
+    },
+    {
+      "rect": [
+        -0.23,
+        9.15,
+        0.0,
+        18.29
+      ],
+      "thickness": 0.23,
+      "finish": "paint",
+      "height": null
+    },
+    {
+      "rect": [
+        0.0,
+        0.0,
+        0.15,
+        18.29
+      ],
+      "thickness": 0.23,
+      "finish": "paint",
+      "height": null
+    },
+    {
+      "rect": [
+        2.63,
+        0.0,
+        2.87,
+        4.57
+      ],
+      "thickness": 0.23,
+      "finish": "paint",
+      "height": null
+    },
+    {
+      "rect": [
+        4.45,
+        9.15,
+        4.72,
+        18.29
+      ],
+      "thickness": 0.23,
+      "finish": "paint",
+      "height": null
+    },
+    {
+      "rect": [
+        5.37,
+        0.0,
+        5.61,
+        4.57
+      ],
+      "thickness": 0.23,
+      "finish": "paint",
+      "height": null
+    },
+    {
+      "rect": [
+        7.2,
+        0.0,
+        7.44,
+        4.57
+      ],
+      "thickness": 0.23,
+      "finish": "paint",
+      "height": null
+    },
+    {
+      "rect": [
+        7.2,
+        9.15,
+        7.44,
+        18.29
+      ],
+      "thickness": 0.23,
+      "finish": "paint",
+      "height": null
+    },
+    {
+      "rect": [
+        8.92,
+        0.0,
+        9.15,
+        9.15
+      ],
+      "thickness": 0.23,
+      "finish": "paint",
+      "height": null
+    },
+    {
+      "rect": [
+        9.15,
+        0.0,
+        9.27,
+        2.75
+      ],
+      "thickness": 0.23,
+      "finish": "paint",
+      "height": null
+    },
+    {
+      "rect": [
+        12.04,
+        0.0,
+        12.42,
+        18.29
+      ],
+      "thickness": 0.23,
+      "finish": "paint",
+      "height": null
+    }
+  ],
+  "doors": [
+    {
+      "opening": [
+        12.04,
+        7.755,
+        12.42,
+        8.705
+      ],
+      "type": "swing",
+      "opens_to": "east",
+      "hinges": "east",
+      "height": null
+    },
+    {
+      "opening": [
+        9.33,
+        2.63,
+        10.18,
+        2.98
+      ],
+      "type": "swing",
+      "opens_to": "north",
+      "hinges": "east",
+      "height": null
+    },
+    {
+      "opening": [
+        10.245,
+        4.45,
+        11.095,
+        4.69
+      ],
+      "type": "swing",
+      "opens_to": "north",
+      "hinges": "east",
+      "height": null
+    },
+    {
+      "opening": [
+        5.52,
+        13.6,
+        6.37,
+        13.84
+      ],
+      "type": "swing",
+      "opens_to": "north",
+      "hinges": "east",
+      "height": null
+    },
+    {
+      "opening": [
+        2.63,
+        1.86,
+        2.87,
+        2.71
+      ],
+      "type": "swing",
+      "opens_to": "west",
+      "hinges": "north",
+      "height": null
+    },
+    {
+      "opening": [
+        4.45,
+        13.295,
+        4.72,
+        14.145
+      ],
+      "type": "swing",
+      "opens_to": "west",
+      "hinges": "north",
+      "height": null
+    },
+    {
+      "opening": [
+        5.37,
+        1.86,
+        5.61,
+        2.71
+      ],
+      "type": "swing",
+      "opens_to": "west",
+      "hinges": "north",
+      "height": null
+    },
+    {
+      "opening": [
+        7.2,
+        1.86,
+        7.44,
+        2.71
+      ],
+      "type": "swing",
+      "opens_to": "west",
+      "hinges": "north",
+      "height": null
+    },
+    {
+      "opening": [
+        9.15,
+        0.95,
+        9.27,
+        1.8
+      ],
+      "type": "swing",
+      "opens_to": "west",
+      "hinges": "north",
+      "height": null
+    }
+  ],
+  "windows": [
+    {
+      "opening": [
+        5.47,
+        -0.23,
+        6.72,
+        0.0
+      ],
+      "sill": 0.9,
+      "height": 1.2
+    },
+    {
+      "opening": [
+        5.47,
+        18.14,
+        6.72,
+        18.52
+      ],
+      "sill": 0.9,
+      "height": 1.2
+    },
+    {
+      "opening": [
+        -0.23,
+        1.66,
+        0.0,
+        2.91
+      ],
+      "sill": 0.9,
+      "height": 1.2
+    },
+    {
+      "opening": [
+        -0.23,
+        3.22,
+        0.0,
+        4.47
+      ],
+      "sill": 0.9,
+      "height": 1.2
+    }
+  ],
+  "roof": {
+    "style": "flat",
+    "material": "tile",
+    "overhang": 0.45
+  },
+  "materials": {
+    "walls": "paint",
+    "floors": "wood",
+    "roof": "tile",
+    "pillars": null
+  },
+  "furniture": [],
+  "architectural_style": "north_karnataka",
+  "metadata": {
+    "source": "plan",
+    "confidence": 0.9,
+    "unresolved_dimensions": [
+      "dimensions estimated from the uploaded plan",
+      "contrast-lifted faint wall lines",
+      "normalised upload from 525x380 to 800x579",
+      "OCR ran on eng with 2 enhanced views",
+      "user confirmed plot dimensions and room names"
+    ],
+    "needs_review": false,
+    "vision_evidence": {
+      "ocr": {
+        "labels": [
+          "EAR",
+          "LI",
+          "RAGE",
+          "EY",
+          "IL",
+          "ON",
+          "HEE",
+          "ED",
+          "EE",
+          "AL",
+          "RI",
+          "TE",
+          "IG",
+          "OO"
+        ],
+        "dimensions": [],
+        "confidence": 31.72,
+        "needs_review": true,
+        "notes": [
+          "OCR ran on eng with 2 enhanced views"
+        ]
+      },
+      "image_analysis": {
+        "available": true,
+        "width": 800,
+        "height": 579,
+        "contrast": 63.83,
+        "dark_ratio": 0.6891,
+        "very_dark_ratio": 0.1226,
+        "sharpness": 1955.68,
+        "skew": 0.36,
+        "ink_bounds": [
+          0.005,
+          0.01,
+          0.994,
+          0.99
+        ],
+        "ink_coverage": 0.971,
+        "faint": false,
+        "enhance": false,
+        "deskew": false,
+        "crop": false,
+        "source": {
+          "available": true,
+          "width": 525,
+          "height": 380,
+          "contrast": 52.02,
+          "dark_ratio": 0.6431,
+          "very_dark_ratio": 0.0775,
+          "sharpness": 1911.29,
+          "skew": 0.0,
+          "ink_bounds": [
+            0.004,
+            0.011,
+            0.96,
+            0.989
+          ],
+          "ink_coverage": 0.94,
+          "faint": true,
+          "enhance": true,
+          "deskew": false,
+          "crop": false
+        }
+      },
+      "pdf_page": null,
+      "providers": [
+        "groq-2",
+        "groq"
+      ],
+      "candidate_count": 2,
+      "selected_score": 37.6,
+      "review_reasons": [
+        "local OCR labels did not match the detected rooms",
+        "the original drawing was faint"
+      ],
+      "reviewed": true,
+      "corrections": [
+        "plot dimensions",
+        "room names"
+      ]
+    }
+  }
+}
